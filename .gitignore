@@ -1,0 +1,8 @@
+node_modules/
+.zapierapprc
+.zapier-build/
+build/
+*.zip
+.DS_Store
+.env
+coverage/

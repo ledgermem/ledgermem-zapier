@@ -1,0 +1,23 @@
+{
+  "name": "ledgermem-zapier",
+  "version": "0.1.0",
+  "description": "LedgerMem integration for Zapier — triggers and actions for the LedgerMem memory API",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --rootDir test --runInBand",
+    "validate": "zapier validate",
+    "push": "zapier push"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "zapier-platform-core": "15.5.1"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "nock": "13.5.4",
+    "zapier-platform-cli": "15.5.1"
+  },
+  "private": true
+}
