@@ -1,11 +1,24 @@
 const { BASE_URL } = require('../authentication');
 
+const parseMetadata = (z, raw) => {
+  if (!raw) return undefined;
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    // Surface a typed Zapier error so the user sees a clear message instead
+    // of an opaque "Internal Error" stack from JSON.parse.
+    throw new z.errors.Error(
+      `Metadata is not valid JSON: ${err.message}`,
+      'BadRequest',
+      400,
+    );
+  }
+};
+
 const perform = async (z, bundle) => {
   const body = {
     content: bundle.inputData.content,
-    metadata: bundle.inputData.metadata
-      ? JSON.parse(bundle.inputData.metadata)
-      : undefined,
+    metadata: parseMetadata(z, bundle.inputData.metadata),
     actorId: bundle.inputData.actorId || undefined,
   };
   const response = await z.request({
@@ -13,6 +26,13 @@ const perform = async (z, bundle) => {
     url: `${BASE_URL}/v1/memories`,
     body,
   });
+  if (response.status >= 400) {
+    throw new z.errors.Error(
+      `Add failed: ${response.status} ${(response.data && response.data.message) || ''}`,
+      'Error',
+      response.status,
+    );
+  }
   return response.data;
 };
 
