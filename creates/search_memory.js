@@ -10,6 +10,16 @@ const perform = async (z, bundle) => {
       actorId: bundle.inputData.actorId || undefined,
     },
   });
+  // Surface 4xx/5xx with a typed error so the user sees the actual upstream
+  // failure (rate limits, missing scope, validation) instead of a silent
+  // empty-results array, which is what the previous code returned on error.
+  if (response.status >= 400) {
+    throw new z.errors.Error(
+      `Search failed: ${response.status} ${(response.data && response.data.message) || ''}`,
+      'Error',
+      response.status,
+    );
+  }
   return (response.data && response.data.hits) || [];
 };
 

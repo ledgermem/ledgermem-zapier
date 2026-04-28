@@ -6,6 +6,15 @@ const perform = async (z, bundle) => {
     url: `${BASE_URL}/v1/memories`,
     params: { limit: 25 },
   });
+  // Without an explicit status check Zapier interprets a 4xx/5xx as "no new
+  // items" and silently stalls the Zap instead of surfacing the failure.
+  if (response.status >= 400) {
+    throw new z.errors.Error(
+      `Polling failed: ${response.status} ${(response.data && response.data.message) || ''}`,
+      'Error',
+      response.status,
+    );
+  }
   const items = (response.data && response.data.items) || response.data || [];
   return items.map((m) => ({ ...m, id: m.id }));
 };
