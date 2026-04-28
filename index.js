@@ -19,6 +19,10 @@ const addAuthHeaders = (request, z, bundle) => {
   return request;
 };
 
+// Zapier surfaces actions registered under `searches:` in Find/Find-or-Create
+// flows — registering search_memory under `creates:` made it invisible to the
+// search-step picker, so users could only chain it as a side-effecting Create
+// step. Move it to `searches`, keep write actions under `creates`.
 module.exports = {
   version,
   platformVersion,
@@ -27,9 +31,11 @@ module.exports = {
   triggers: {
     [newMemoryTrigger.key]: newMemoryTrigger,
   },
+  searches: {
+    [searchMemory.key]: searchMemory,
+  },
   creates: {
     [addMemory.key]: addMemory,
-    [searchMemory.key]: searchMemory,
     [updateMemory.key]: updateMemory,
     [deleteMemory.key]: deleteMemory,
   },
