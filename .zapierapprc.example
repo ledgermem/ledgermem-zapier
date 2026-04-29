@@ -1,12 +1,12 @@
 {
   "id": null,
-  "key": "ledgermem"
+  "key": "getmnemo"
 }
 
 # To register this app with Zapier:
 #   1. npm install -g zapier-platform-cli
 #   2. zapier login
-#   3. zapier register "LedgerMem"
+#   3. zapier register "Mnemo"
 #   4. cp .zapierapprc.example .zapierapprc   (then update id from `zapier register` output)
 #   5. zapier push
 #

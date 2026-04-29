@@ -6,7 +6,7 @@ const appTester = zapier.createAppTester(App);
 zapier.tools.env.inject();
 
 const authData = { apiKey: 'test_key', workspaceId: 'ws_test' };
-const BASE = 'https://api.proofly.dev';
+const BASE = 'https://api.getmnemo.xyz';
 
 afterEach(() => nock.cleanAll());
 

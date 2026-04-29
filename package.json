@@ -1,7 +1,7 @@
 {
-  "name": "ledgermem-zapier",
+  "name": "getmnemo-zapier",
   "version": "0.1.0",
-  "description": "LedgerMem integration for Zapier — triggers and actions for the LedgerMem memory API",
+  "description": "Mnemo integration for Zapier — triggers and actions for the Mnemo memory API",
   "main": "index.js",
   "scripts": {
     "test": "jest --rootDir test --runInBand",

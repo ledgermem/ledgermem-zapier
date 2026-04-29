@@ -1,4 +1,4 @@
-const BASE_URL = 'https://api.proofly.dev';
+const BASE_URL = 'https://api.getmnemo.xyz';
 
 const test = async (z, bundle) => {
   const response = await z.request({
@@ -25,7 +25,7 @@ module.exports = {
       type: 'password',
       required: true,
       label: 'API Key',
-      helpText: 'Find this in Settings → API Keys at https://proofly.dev',
+      helpText: 'Find this in Settings → API Keys at https://getmnemo.xyz',
     },
     {
       key: 'workspaceId',

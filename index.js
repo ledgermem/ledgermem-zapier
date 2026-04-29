@@ -14,7 +14,7 @@ const addAuthHeaders = (request, z, bundle) => {
     request.headers['Authorization'] = `Bearer ${bundle.authData.apiKey}`;
     request.headers['x-workspace-id'] = bundle.authData.workspaceId;
     request.headers['Content-Type'] = 'application/json';
-    request.headers['User-Agent'] = `ledgermem-zapier/${version}`;
+    request.headers['User-Agent'] = `getmnemo-zapier/${version}`;
   }
   return request;
 };
