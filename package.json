@@ -1,5 +1,5 @@
 {
-  "name": "getmnemo-zapier",
+  "name": "mnemo-zapier",
   "version": "0.1.0",
   "description": "Mnemo integration for Zapier — triggers and actions for the Mnemo memory API",
   "main": "index.js",
